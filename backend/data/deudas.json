@@ -30,10 +30,18 @@
       "fecha": "2026-12-07",
       "id": "18a7a7c4-e1a6-4fb8-948f-e3a476960bd3",
       "nombre": "ESTEBAN CORDO",
-      "pagos": [],
-      "updated_at": "2026-12-08T01:46:18.944Z"
+      "pagos": [
+        {
+          "id": "1511fa9a-90d2-4c61-8ea4-d9896a876dcc",
+          "importe": 5000,
+          "fecha": "2026-12-07",
+          "observacion": "",
+          "created_at": "2026-12-08T02:11:43.475Z"
+        }
+      ],
+      "updated_at": "2026-12-08T02:11:43.475Z"
     }
   ],
   "envases": [],
-  "updated_at": "2026-12-08T02:09:25.726075+00:00"
+  "updated_at": "2026-12-08T02:11:44.396832+00:00"
 }
