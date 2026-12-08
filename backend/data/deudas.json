@@ -95,8 +95,19 @@
       "pagos": [],
       "created_at": "2026-12-08T02:31:50.630Z",
       "updated_at": "2026-12-08T02:31:50.630Z"
+    },
+    {
+      "id": "81f689e7-de17-4933-bc1a-18a6ae01067e",
+      "nombre": "CLAUDIO PINO",
+      "deuda": 37750,
+      "fecha": "2026-12-07",
+      "cantidad": 0,
+      "detalle": "",
+      "pagos": [],
+      "created_at": "2026-12-08T02:32:18.439Z",
+      "updated_at": "2026-12-08T02:32:18.439Z"
     }
   ],
   "envases": [],
-  "updated_at": "2026-12-08T02:31:51.106630+00:00"
+  "updated_at": "2026-12-08T02:32:18.916033+00:00"
 }
