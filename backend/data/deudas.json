@@ -42,17 +42,28 @@
       "updated_at": "2026-12-08T02:11:43.475Z"
     },
     {
+      "cantidad": 0,
+      "created_at": "2026-12-08T02:20:23.775Z",
+      "detalle": "",
+      "deuda": 80000,
+      "fecha": "2026-12-07",
       "id": "04ccb8c7-3f88-46d8-91d5-b4c2f039bc0b",
       "nombre": "CONEJERO",
-      "deuda": 80000,
+      "pagos": [],
+      "updated_at": "2026-12-08T02:20:23.775Z"
+    },
+    {
+      "id": "6ef5664f-55f0-423f-9c09-08d0891f13f0",
+      "nombre": "MALE",
+      "deuda": 70000,
       "fecha": "2026-12-07",
       "cantidad": 0,
       "detalle": "",
       "pagos": [],
-      "created_at": "2026-12-08T02:20:23.775Z",
-      "updated_at": "2026-12-08T02:20:23.775Z"
+      "created_at": "2026-12-08T02:23:05.141Z",
+      "updated_at": "2026-12-08T02:23:05.141Z"
     }
   ],
   "envases": [],
-  "updated_at": "2026-12-08T02:20:24.261415+00:00"
+  "updated_at": "2026-12-08T02:23:05.601322+00:00"
 }
