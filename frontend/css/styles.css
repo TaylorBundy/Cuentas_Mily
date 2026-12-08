@@ -15,8 +15,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  top: 5px;
-  width: 80%;
+  /* top: 5px; */
+  width: 100%;
   margin: auto;
   /* background: white; */
   background: #ffab50;
@@ -74,7 +74,7 @@ body {
   background: #fff;
   border: 1px solid #e1e8e3;
   border-radius: 16px;
-  padding: 22px;
+  padding: 10px;
   margin-top: 18px;
   box-shadow: 0 3px 14px #183d2b0b;
 }
@@ -154,7 +154,8 @@ input:focus {
   gap: 14px;
 }
 .welcome-row {
-  padding: 22px 2px 8px;
+  /* padding: 22px 2px 8px; */
+  padding: 8px 2px;
 }
 .welcome-row h2 {
   margin: 0 0 5px;
@@ -173,7 +174,7 @@ input:focus {
 .tabs {
   display: flex;
   gap: 8px;
-  margin: 12px 0 0;
+  /* margin: 12px 0 0; */
 }
 .tab {
   flex: 1;
@@ -221,7 +222,8 @@ input:focus {
   gap: 9px;
 }
 .record {
-  border: 1px solid #e1e8e3;
+  /* border: 1px solid #e1e8e3; */
+  border: 1px solid #ffab50;
   border-radius: 11px;
   padding: 13px;
   display: grid;

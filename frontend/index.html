@@ -7,6 +7,7 @@
     <title>Cuentas deudoras</title>
     <link rel="shortcut icon" href="imagenes/favicon.ico" />
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/backup.css" />
   </head>
 
   <body>
@@ -35,6 +36,15 @@
             <p>Elegí una sección para administrar.</p>
           </div>
           <span id="saveStatus" class="status"> Conectando… </span>
+          <button
+            type="button"
+            id="btnRestoreBackup"
+            class="btn-restore-backup"
+            onclick="openRestoreBackupModal()"
+          >
+            <i class="fa-solid fa-cloud-arrow-rotate-left"></i>
+            Restaurar Backup
+          </button>
         </div>
 
         <nav class="tabs" aria-label="Secciones">
@@ -220,6 +230,64 @@
     </dialog>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="restoreBackupModal" class="backup-modal">
+      <div class="backup-modal-content">
+        <div class="backup-modal-header">
+          <div>
+            <h3>
+              <i class="fa-solid fa-cloud-arrow-down"></i>
+              Restaurar Backup
+            </h3>
+            <small>Copias de seguridad almacenadas en Google Drive</small>
+          </div>
+
+          <button
+            type="button"
+            class="backup-close"
+            onclick="closeRestoreBackupModal()"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="backup-modal-body">
+          <div id="backupLoading" class="backup-loading">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Consultando backups...
+          </div>
+
+          <div id="backupEmpty" class="backup-empty" hidden>
+            <i class="fa-solid fa-folder-open"></i>
+            <p>No hay backups disponibles.</p>
+          </div>
+
+          <div class="backup-table-container">
+            <table class="backup-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Archivo</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="backupTableBody"></tbody>
+            </table>
+          </div>
+
+          <div id="backupError" class="backup-error" hidden></div>
+        </div>
+
+        <div class="backup-modal-footer">
+          <button
+            type="button"
+            class="backup-btn-close"
+            onclick="closeRestoreBackupModal()"
+          >
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
 
     <script src="js/app.js"></script>
   </body>

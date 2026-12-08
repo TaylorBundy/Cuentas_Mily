@@ -1,4 +1,5 @@
 const API_URL = "https://cuentas-mily.onrender.com";
+const BACKUP_API = API_URL;
 
 const $ = (id) => document.getElementById(id);
 
@@ -286,7 +287,7 @@ function openRecord(item = null) {
   $("recordDialog").showModal();
 }
 
-async function submitRecord(e) {
+async function submitRecord2(e) {
   e.preventDefault();
 
   const id = $("recordId").value;
@@ -334,6 +335,85 @@ async function submitRecord(e) {
   if (await saveData()) {
     $("recordDialog").close();
 
+    render();
+  }
+}
+
+async function submitRecord(e) {
+  e.preventDefault();
+
+  const id = $("recordId").value;
+
+  const nombre = $("recordName").value.trim();
+
+  const amount = Number($("recordAmount").value);
+
+  if (!nombre || !Number.isFinite(amount) || amount < 0) {
+    $("recordError").textContent = "Revisá el nombre y el importe.";
+    return;
+  }
+
+  const registros = list();
+
+  const old = id ? registros.find((x) => x.id === id) : null;
+
+  // Buscar cliente existente por nombre (ignorando mayúsculas)
+  const existente = !id
+    ? registros.find(
+        (x) => x.nombre.trim().toLowerCase() === nombre.toLowerCase(),
+      )
+    : null;
+
+  if (existente) {
+    // Sumar el nuevo importe a la deuda existente
+    existente.deuda = Number(existente.deuda || 0) + amount;
+
+    existente.cantidad =
+      Number(existente.cantidad || 0) + Number($("recordQuantity").value || 0);
+
+    const detalle = $("recordDetail").value.trim();
+
+    if (detalle) {
+      existente.detalle = [existente.detalle, detalle]
+        .filter(Boolean)
+        .join(" | ");
+    }
+
+    existente.updated_at = new Date().toISOString();
+  } else {
+    const item = {
+      ...(old || {}),
+
+      id: id || crypto.randomUUID(),
+
+      nombre,
+
+      deuda: amount,
+
+      fecha: $("recordDate").value || null,
+
+      cantidad: Number($("recordQuantity").value || 0),
+
+      detalle: $("recordDetail").value.trim(),
+
+      pagos: old?.pagos || [],
+
+      created_at: old?.created_at || new Date().toISOString(),
+
+      updated_at: new Date().toISOString(),
+    };
+
+    const idx = registros.findIndex((x) => x.id === id);
+
+    if (idx >= 0) {
+      registros[idx] = item;
+    } else {
+      registros.push(item);
+    }
+  }
+
+  if (await saveData()) {
+    $("recordDialog").close();
     render();
   }
 }
@@ -513,6 +593,118 @@ document.querySelectorAll(".tab").forEach((b) => {
 ].forEach(([btn, dlg]) => {
   $(btn).addEventListener("click", () => $(dlg).close());
 });
+
+// ==============================
+// FUNCIONES DE RESPALDO
+function openRestoreBackupModal() {
+  document.getElementById("restoreBackupModal").classList.add("active");
+
+  loadDriveBackups();
+}
+
+function closeRestoreBackupModal() {
+  document.getElementById("restoreBackupModal").classList.remove("active");
+}
+
+async function loadDriveBackups() {
+  const loading = document.getElementById("backupLoading");
+  const empty = document.getElementById("backupEmpty");
+  const error = document.getElementById("backupError");
+  const tbody = document.getElementById("backupTableBody");
+
+  loading.hidden = false;
+  empty.hidden = true;
+  error.hidden = true;
+  tbody.innerHTML = "";
+
+  try {
+    const response = await fetch(`${BACKUP_API}/api/backups`);
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || "No se pudieron consultar los backups.");
+    }
+
+    const backups = result.backups || [];
+
+    backups.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+    if (!backups.length) {
+      empty.hidden = false;
+      return;
+    }
+
+    backups.forEach((backup) => {
+      const tr = document.createElement("tr");
+
+      const date = new Date(backup.created_at);
+
+      const fecha = Number.isNaN(date.getTime())
+        ? backup.created_at
+        : date.toLocaleString("es-AR");
+
+      const tdFecha = document.createElement("td");
+      tdFecha.textContent = fecha;
+
+      const tdArchivo = document.createElement("td");
+      tdArchivo.textContent = backup.name;
+
+      const tdAccion = document.createElement("td");
+
+      const button = document.createElement("button");
+      button.className = "backup-btn-restore";
+      button.textContent = "Restaurar";
+
+      button.addEventListener("click", () => {
+        restoreDriveBackup(backup.id, backup.name);
+      });
+
+      tdAccion.appendChild(button);
+
+      tr.append(tdFecha, tdArchivo, tdAccion);
+      tbody.appendChild(tr);
+    });
+  } catch (err) {
+    error.textContent = err.message;
+    error.hidden = false;
+  } finally {
+    loading.hidden = true;
+  }
+}
+
+async function restoreDriveBackup(id, name) {
+  const confirmar = confirm(
+    `¿Deseás restaurar este backup?\n\n${name}\n\n` +
+      "Los datos actuales serán reemplazados.",
+  );
+
+  if (!confirmar) return;
+
+  try {
+    const response = await fetch(`${BACKUP_API}/api/restore-backup`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ id }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || "No se pudo restaurar el backup.");
+    }
+
+    alert("Backup restaurado correctamente.");
+
+    closeRestoreBackupModal();
+
+    // Recargar los datos de la aplicación.
+    location.reload();
+  } catch (err) {
+    alert("Error al restaurar:\n" + err.message);
+  }
+}
 
 // ==============================
 // INICIO AUTOMÁTICO
