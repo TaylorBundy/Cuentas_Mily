@@ -26,14 +26,14 @@
       "cantidad": 0,
       "created_at": "2026-12-08T00:58:30.530Z",
       "detalle": "",
-      "deuda": 87600,
+      "deuda": 92600,
       "fecha": "2026-12-07",
       "id": "18a7a7c4-e1a6-4fb8-948f-e3a476960bd3",
       "nombre": "ESTEBAN CORDO",
       "pagos": [],
-      "updated_at": "2026-12-08T00:58:30.530Z"
+      "updated_at": "2026-12-08T01:46:18.944Z"
     }
   ],
   "envases": [],
-  "updated_at": "2026-12-08T01:45:30.451913+00:00"
+  "updated_at": "2026-12-08T01:46:19.458586+00:00"
 }
