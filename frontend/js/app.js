@@ -1,5 +1,11 @@
 const API_URL = "https://cuentas-mily.onrender.com";
 const BACKUP_API = API_URL;
+const botonGuardar = document.getElementById("btnGuardar");
+const recordName = document.getElementById("recordName");
+
+recordName.addEventListener("input", function () {
+  this.value = this.value.toUpperCase();
+});
 
 const $ = (id) => document.getElementById(id);
 
@@ -91,6 +97,9 @@ async function saveData() {
   state.busy = true;
 
   setStatus("Guardando…");
+  botonGuardar.disabled = true;
+  botonGuardar.classList.remove("primary");
+  botonGuardar.classList.add("disabled");
 
   try {
     const result = await api("/api/data", {
@@ -119,6 +128,9 @@ async function saveData() {
 
     return false;
   } finally {
+    botonGuardar.disabled = false;
+    botonGuardar.classList.add("primary");
+    botonGuardar.classList.remove("disabled");
     state.busy = false;
   }
 }
@@ -285,6 +297,7 @@ function openRecord(item = null) {
   $("recordDetail").value = item?.detalle || "";
 
   $("recordDialog").showModal();
+  recordName.focus();
 }
 
 async function submitRecord2(e) {

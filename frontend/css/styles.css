@@ -356,6 +356,10 @@ input:focus {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+.disabled {
+  background: grey;
+  cursor: wait;
+}
 @media (max-width: 560px) {
   .app-shell {
     padding: 10px;
