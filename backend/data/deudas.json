@@ -30,10 +30,205 @@
       "fecha": "2026-12-07",
       "id": "18a7a7c4-e1a6-4fb8-948f-e3a476960bd3",
       "nombre": "ESTEBAN CORDO",
+      "pagos": [
+        {
+          "created_at": "2026-12-08T02:11:43.475Z",
+          "fecha": "2026-12-07",
+          "id": "1511fa9a-90d2-4c61-8ea4-d9896a876dcc",
+          "importe": 5000,
+          "observacion": ""
+        }
+      ],
+      "updated_at": "2026-12-08T02:11:43.475Z"
+    },
+    {
+      "cantidad": 0,
+      "created_at": "2026-12-08T02:20:23.775Z",
+      "detalle": "",
+      "deuda": 80000,
+      "fecha": "2026-12-07",
+      "id": "04ccb8c7-3f88-46d8-91d5-b4c2f039bc0b",
+      "nombre": "CONEJERO",
       "pagos": [],
-      "updated_at": "2026-12-08T01:46:18.944Z"
+      "updated_at": "2026-12-08T02:20:23.775Z"
+    },
+    {
+      "cantidad": 0,
+      "created_at": "2026-12-08T02:23:05.141Z",
+      "detalle": "",
+      "deuda": 70000,
+      "fecha": "2026-12-07",
+      "id": "6ef5664f-55f0-423f-9c09-08d0891f13f0",
+      "nombre": "MALE",
+      "pagos": [],
+      "updated_at": "2026-12-08T02:23:05.141Z"
+    },
+    {
+      "cantidad": 0,
+      "created_at": "2026-12-08T02:27:00.464Z",
+      "detalle": "",
+      "deuda": 8000,
+      "fecha": "2026-12-07",
+      "id": "4c32e224-697b-4a49-a7cc-9fe02815f90c",
+      "nombre": "MIGUE LAGO",
+      "pagos": [],
+      "updated_at": "2026-12-08T02:27:00.464Z"
+    },
+    {
+      "cantidad": 0,
+      "created_at": "2026-12-08T02:27:34.424Z",
+      "detalle": "",
+      "deuda": 36000,
+      "fecha": "2026-12-07",
+      "id": "28150d1c-c9a1-4bd7-a128-50ad90fb07ae",
+      "nombre": "WALTER CIDES",
+      "pagos": [],
+      "updated_at": "2026-12-08T02:27:34.424Z"
+    },
+    {
+      "cantidad": 0,
+      "created_at": "2026-12-08T02:31:50.630Z",
+      "detalle": "",
+      "deuda": 35000,
+      "fecha": "2026-12-07",
+      "id": "15974fca-c643-447b-a0d8-68315b9f9991",
+      "nombre": "MATIAS",
+      "pagos": [],
+      "updated_at": "2026-12-08T02:31:50.630Z"
+    },
+    {
+      "cantidad": 0,
+      "created_at": "2026-12-08T02:32:18.439Z",
+      "detalle": "",
+      "deuda": 37750,
+      "fecha": "2026-12-07",
+      "id": "81f689e7-de17-4933-bc1a-18a6ae01067e",
+      "nombre": "CLAUDIO PINO",
+      "pagos": [],
+      "updated_at": "2026-12-08T02:32:18.439Z"
+    },
+    {
+      "cantidad": 0,
+      "created_at": "2026-12-08T02:32:57.979Z",
+      "detalle": "",
+      "deuda": 30000,
+      "fecha": "2026-12-07",
+      "id": "aef55cc0-0505-4c5e-8fb5-b34d2eedf62d",
+      "nombre": "CRISTIAN ALBA",
+      "pagos": [],
+      "updated_at": "2026-12-08T02:32:57.979Z"
+    },
+    {
+      "cantidad": 0,
+      "created_at": "2026-12-08T02:34:04.882Z",
+      "detalle": "",
+      "deuda": 2378300,
+      "fecha": "2026-12-07",
+      "id": "43182dbc-a311-48b4-b364-5c40768523f2",
+      "nombre": "ROSA Y ENRIQUE",
+      "pagos": [],
+      "updated_at": "2026-12-08T02:34:04.882Z"
+    },
+    {
+      "cantidad": 0,
+      "created_at": "2026-12-08T02:34:32.670Z",
+      "detalle": "",
+      "deuda": 1500,
+      "fecha": "2026-12-07",
+      "id": "e4450736-88b6-4496-8c3f-8d8c6317716a",
+      "nombre": "EZE",
+      "pagos": [],
+      "updated_at": "2026-12-08T02:34:32.670Z"
+    },
+    {
+      "cantidad": 0,
+      "created_at": "2026-12-08T02:34:47.266Z",
+      "detalle": "",
+      "deuda": 55100,
+      "fecha": "2026-12-07",
+      "id": "6071f418-0087-4851-b18e-6b39fdc95b71",
+      "nombre": "ALE",
+      "pagos": [],
+      "updated_at": "2026-12-08T02:34:47.266Z"
+    },
+    {
+      "cantidad": 0,
+      "created_at": "2026-12-08T02:35:02.910Z",
+      "detalle": "",
+      "deuda": 26600,
+      "fecha": "2026-12-07",
+      "id": "3d0c536e-e413-4015-bae7-43adec076c60",
+      "nombre": "NACHO",
+      "pagos": [],
+      "updated_at": "2026-12-08T02:35:02.910Z"
+    },
+    {
+      "id": "b05c0776-5429-417f-a9c0-73ebc3b1ce0a",
+      "nombre": "RUBIO",
+      "deuda": 32500,
+      "fecha": "2026-12-07",
+      "cantidad": 0,
+      "detalle": "",
+      "pagos": [],
+      "created_at": "2026-12-08T02:36:54.637Z",
+      "updated_at": "2026-12-08T02:36:54.637Z"
+    },
+    {
+      "id": "fd0365d9-3c45-482d-81c8-3596cc1d54bc",
+      "nombre": "IÑAKI",
+      "deuda": 9000,
+      "fecha": "2026-12-07",
+      "cantidad": 0,
+      "detalle": "",
+      "pagos": [],
+      "created_at": "2026-12-08T02:37:09.402Z",
+      "updated_at": "2026-12-08T02:37:09.402Z"
+    },
+    {
+      "id": "61327053-9c0e-4dac-a503-7acf02a12dfb",
+      "nombre": "MARIA",
+      "deuda": 95000,
+      "fecha": "2026-12-07",
+      "cantidad": 0,
+      "detalle": "",
+      "pagos": [],
+      "created_at": "2026-12-08T02:37:25.894Z",
+      "updated_at": "2026-12-08T02:37:25.894Z"
+    },
+    {
+      "id": "e99a7346-a3e9-4b8e-8009-91d1e1d220ee",
+      "nombre": "JOSE",
+      "deuda": 25000,
+      "fecha": "2026-12-07",
+      "cantidad": 0,
+      "detalle": "",
+      "pagos": [],
+      "created_at": "2026-12-08T02:37:39.020Z",
+      "updated_at": "2026-12-08T02:37:39.020Z"
+    },
+    {
+      "id": "19a4d3d4-88a9-49a6-ac65-5f5b88d4f9e6",
+      "nombre": "YONI Y GABI",
+      "deuda": 3800,
+      "fecha": "2026-12-07",
+      "cantidad": 0,
+      "detalle": "",
+      "pagos": [],
+      "created_at": "2026-12-08T02:37:56.882Z",
+      "updated_at": "2026-12-08T02:37:56.882Z"
+    },
+    {
+      "id": "6d4e5b25-b995-4dbb-a96a-6a640c6577c6",
+      "nombre": "WILMER",
+      "deuda": 2500,
+      "fecha": "2026-12-07",
+      "cantidad": 0,
+      "detalle": "",
+      "pagos": [],
+      "created_at": "2026-12-08T02:38:10.626Z",
+      "updated_at": "2026-12-08T02:38:10.626Z"
     }
   ],
   "envases": [],
-  "updated_at": "2026-12-08T01:46:19.458586+00:00"
+  "updated_at": "2026-12-08T02:38:11.125701+00:00"
 }
