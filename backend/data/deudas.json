@@ -32,16 +32,27 @@
       "nombre": "ESTEBAN CORDO",
       "pagos": [
         {
+          "created_at": "2026-12-08T02:11:43.475Z",
+          "fecha": "2026-12-07",
           "id": "1511fa9a-90d2-4c61-8ea4-d9896a876dcc",
           "importe": 5000,
-          "fecha": "2026-12-07",
-          "observacion": "",
-          "created_at": "2026-12-08T02:11:43.475Z"
+          "observacion": ""
         }
       ],
       "updated_at": "2026-12-08T02:11:43.475Z"
+    },
+    {
+      "id": "04ccb8c7-3f88-46d8-91d5-b4c2f039bc0b",
+      "nombre": "CONEJERO",
+      "deuda": 80000,
+      "fecha": "2026-12-07",
+      "cantidad": 0,
+      "detalle": "",
+      "pagos": [],
+      "created_at": "2026-12-08T02:20:23.775Z",
+      "updated_at": "2026-12-08T02:20:23.775Z"
     }
   ],
   "envases": [],
-  "updated_at": "2026-12-08T02:11:44.396832+00:00"
+  "updated_at": "2026-12-08T02:20:24.261415+00:00"
 }
