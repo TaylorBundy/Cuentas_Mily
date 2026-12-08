@@ -64,28 +64,39 @@
       "updated_at": "2026-12-08T02:23:05.141Z"
     },
     {
-      "id": "4c32e224-697b-4a49-a7cc-9fe02815f90c",
-      "nombre": "MIGUE LAGO",
+      "cantidad": 0,
+      "created_at": "2026-12-08T02:27:00.464Z",
+      "detalle": "",
       "deuda": 8000,
       "fecha": "2026-12-07",
-      "cantidad": 0,
-      "detalle": "",
+      "id": "4c32e224-697b-4a49-a7cc-9fe02815f90c",
+      "nombre": "MIGUE LAGO",
       "pagos": [],
-      "created_at": "2026-12-08T02:27:00.464Z",
       "updated_at": "2026-12-08T02:27:00.464Z"
     },
     {
+      "cantidad": 0,
+      "created_at": "2026-12-08T02:27:34.424Z",
+      "detalle": "",
+      "deuda": 36000,
+      "fecha": "2026-12-07",
       "id": "28150d1c-c9a1-4bd7-a128-50ad90fb07ae",
       "nombre": "WALTER CIDES",
-      "deuda": 36000,
+      "pagos": [],
+      "updated_at": "2026-12-08T02:27:34.424Z"
+    },
+    {
+      "id": "15974fca-c643-447b-a0d8-68315b9f9991",
+      "nombre": "MATIAS",
+      "deuda": 35000,
       "fecha": "2026-12-07",
       "cantidad": 0,
       "detalle": "",
       "pagos": [],
-      "created_at": "2026-12-08T02:27:34.424Z",
-      "updated_at": "2026-12-08T02:27:34.424Z"
+      "created_at": "2026-12-08T02:31:50.630Z",
+      "updated_at": "2026-12-08T02:31:50.630Z"
     }
   ],
   "envases": [],
-  "updated_at": "2026-12-08T02:27:35.491677+00:00"
+  "updated_at": "2026-12-08T02:31:51.106630+00:00"
 }
