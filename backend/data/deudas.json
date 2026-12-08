@@ -73,8 +73,19 @@
       "pagos": [],
       "created_at": "2026-12-08T02:27:00.464Z",
       "updated_at": "2026-12-08T02:27:00.464Z"
+    },
+    {
+      "id": "28150d1c-c9a1-4bd7-a128-50ad90fb07ae",
+      "nombre": "WALTER CIDES",
+      "deuda": 36000,
+      "fecha": "2026-12-07",
+      "cantidad": 0,
+      "detalle": "",
+      "pagos": [],
+      "created_at": "2026-12-08T02:27:34.424Z",
+      "updated_at": "2026-12-08T02:27:34.424Z"
     }
   ],
   "envases": [],
-  "updated_at": "2026-12-08T02:27:00.941086+00:00"
+  "updated_at": "2026-12-08T02:27:35.491677+00:00"
 }
