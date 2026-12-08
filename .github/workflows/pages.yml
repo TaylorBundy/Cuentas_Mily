@@ -1,7 +1,7 @@
 name: Publicar frontend
 on:
   push:
-    branches: [main]
+    branches: ["main"]
     paths:
       - 'frontend/**'
       - '.github/workflows/pages.yml'
