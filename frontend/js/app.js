@@ -1,4 +1,4 @@
-const API_URL = "PEGAR_URL_DE_RENDER";
+const API_URL = "https://cuentas-mily.onrender.com";
 
 const $ = (id) => document.getElementById(id);
 
