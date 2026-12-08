@@ -21,6 +21,12 @@
               src="imagenes/Logo.avif"
               alt="Logo Almacén Mily"
             />
+            <img
+              class="logo"
+              id="logo2"
+              src="imagenes/Logo.avif"
+              alt="Logo Almacén Mily"
+            />
           </div>
           <div>
             <h1>Almacén Mily - Cuentas deudoras</h1>
@@ -31,20 +37,23 @@
 
       <section id="mainView">
         <div class="welcome-row">
-          <div>
-            <h2>Resumen de cuentas</h2>
-            <p>Elegí una sección para administrar.</p>
-          </div>
-          <span id="saveStatus" class="status"> Conectando… </span>
           <button
+            title="Restaurar Backup"
             type="button"
             id="btnRestoreBackup"
-            class="btn-restore-backup"
+            class="small-button btn-restore-backup"
             onclick="openRestoreBackupModal()"
           >
             <i class="fa-solid fa-cloud-arrow-rotate-left"></i>
+            <img id="btnImage" src="icons/restaurar.avif" />
             Restaurar Backup
           </button>
+          <div>
+            <h2>Resumen de cuentas</h2>
+            <p>Elegí una sección para administrar.</p>
+            <span id="saveStatus" class="status"> Conectando… </span>
+          </div>
+          <!-- <span id="saveStatus" class="status"> Conectando… </span> -->
         </div>
 
         <nav class="tabs" aria-label="Secciones">
@@ -64,8 +73,13 @@
               </p>
             </div>
 
-            <button id="addBtn" class="button button-primary">
-              ＋ Agregar
+            <button
+              title="Agregar Cliente."
+              id="addBtn"
+              class="small-button button button-primary"
+            >
+              <img id="btnImage" src="icons/agregar-cliente.avif" />
+              Agregar
             </button>
           </div>
 
@@ -152,11 +166,21 @@
         </label>
 
         <div class="dialog-actions">
-          <button type="button" class="button button-light" id="cancelRecord">
+          <button
+            type="button"
+            class="small-button button button-light"
+            id="cancelRecord"
+          >
+            <img id="btnImage" src="icons/cancel.avif" />
             Cancelar
           </button>
 
-          <button id="btnGuardar" class="button button-primary" type="submit">
+          <button
+            id="btnGuardar"
+            class="small-button button button-primary"
+            type="submit"
+          >
+            <img id="btnImage" src="icons/save.avif" />
             Guardar
           </button>
         </div>
@@ -204,11 +228,17 @@
         </label>
 
         <div class="dialog-actions">
-          <button type="button" class="button button-light" id="cancelPayment">
+          <button
+            type="button"
+            class="small-button button button-light"
+            id="cancelPayment"
+          >
+            <img id="btnImage" src="icons/cancel.avif" />
             Cancelar
           </button>
 
-          <button class="button button-primary" type="submit">
+          <button class="small-button button button-primary" type="submit">
+            <img id="btnImage" src="icons/save.avif" />
             Guardar pago
           </button>
         </div>
@@ -268,6 +298,7 @@
               <thead>
                 <tr>
                   <th>Fecha</th>
+                  <th class="th-backup">Modificación</th>
                   <th>Archivo</th>
                   <th>Acción</th>
                 </tr>

@@ -8,16 +8,16 @@
   padding: 11px 16px;
   border: none;
   border-radius: 9px;
-  background: #2563eb;
-  color: white;
+  /* background: #2563eb; */
+  /* color: white; */
   font-weight: 600;
   cursor: pointer;
   transition: 0.2s;
 }
 
-.btn-restore-backup:hover {
+/* .btn-restore-backup:hover {
   background: #1d4ed8;
-}
+} */
 
 /* MODAL */
 
@@ -75,7 +75,7 @@
 }
 
 .backup-modal-body {
-  padding: 18px;
+  padding: 10px;
   overflow-y: auto;
 }
 
@@ -92,12 +92,19 @@
 
 .backup-table th,
 .backup-table td {
-  padding: 12px 9px;
+  /* padding: 12px 9px; */
+  padding: 10px;
   border-bottom: 1px solid var(--border, #ddd);
   text-align: left;
-  white-space: nowrap;
+  /* white-space: nowrap; */
 }
-
+.backup-table .backup-modificacion {
+  width: 50px;
+  padding: 10px;
+}
+.backup-table .th-backup {
+  width: 50px;
+}
 .backup-table th {
   font-weight: 700;
   background: var(--surface, #f3f4f6);

@@ -163,6 +163,7 @@ function render() {
     .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
 
   const total = rows.reduce((s, x) => s + balance(x), 0);
+  console.log(rows.length);
 
   $("summary").innerHTML = `
     <span>
@@ -175,7 +176,7 @@ function render() {
   `;
 
   $("records").innerHTML = rows
-    .map((x) => {
+    .map((x, index) => {
       const bal = balance(x);
 
       const paid = (x.pagos || []).reduce(
@@ -193,9 +194,9 @@ function render() {
         .join(" · ");
 
       return `
-      <article class="record">
+      <article class="record" id="record-${index + 1}" style="background: ${(index + 1) % 2 !== 0 ? "#bae5c9" : "#c6e3d0"};">
 
-        <div>
+        <div class="record-info">
           <div class="record-name">
             ${escapeHtml(x.nombre)}
           </div>
@@ -213,25 +214,33 @@ function render() {
 
           <button class="small-button pay"
             data-action="pay"
-            data-id="${x.id}">
-            ＋ Registrar pago
+            data-id="${x.id}"
+            title="Ingresar un pago para esta cuenta">
+            <img id="btnImage" src="icons/registrar-pago.avif" />
+            Registrar pago
           </button>
 
           <button class="small-button"
             data-action="history"
-            data-id="${x.id}">
-            Pagos
+            data-id="${x.id}"
+            title="Ver historial de pagos">
+            <img id="btnImage" src="icons/info-pago.avif" />
+            Ver Pagos
           </button>
 
           <button class="small-button"
             data-action="edit"
-            data-id="${x.id}">
+            data-id="${x.id}"
+            title="Editar esta cuenta">
+            <img id="btnImage" src="icons/edit.avif">
             Editar
           </button>
 
           <button class="small-button"
             data-action="delete"
-            data-id="${x.id}">
+            data-id="${x.id}"
+            title="Eliminar esta cuenta.\nCuenta: ${escapeHtml(x.nombre)}\nSaldo pendiente: ${money(x.deuda)}">
+            <img id="btnImage" src="icons/borrar.avif">
             Eliminar
           </button>
 
@@ -619,7 +628,7 @@ function closeRestoreBackupModal() {
   document.getElementById("restoreBackupModal").classList.remove("active");
 }
 
-async function loadDriveBackups() {
+async function loadDriveBackups2() {
   const loading = document.getElementById("backupLoading");
   const empty = document.getElementById("backupEmpty");
   const error = document.getElementById("backupError");
@@ -675,6 +684,81 @@ async function loadDriveBackups() {
       tdAccion.appendChild(button);
 
       tr.append(tdFecha, tdArchivo, tdAccion);
+      tbody.appendChild(tr);
+    });
+  } catch (err) {
+    error.textContent = err.message;
+    error.hidden = false;
+  } finally {
+    loading.hidden = true;
+  }
+}
+
+async function loadDriveBackups() {
+  const loading = document.getElementById("backupLoading");
+  const empty = document.getElementById("backupEmpty");
+  const error = document.getElementById("backupError");
+  const tbody = document.getElementById("backupTableBody");
+
+  loading.hidden = false;
+  empty.hidden = true;
+  error.hidden = true;
+  tbody.innerHTML = "";
+
+  try {
+    const response = await fetch(`${BACKUP_API}/api/backups`);
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || "No se pudieron consultar los backups.");
+    }
+
+    const backups = result.backups || [];
+
+    backups.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+    if (!backups.length) {
+      empty.hidden = false;
+      return;
+    }
+
+    backups.forEach((backup) => {
+      const tr = document.createElement("tr");
+
+      const date = new Date(backup.created_at);
+
+      const fecha = Number.isNaN(date.getTime())
+        ? backup.created_at
+        : date.toLocaleString("es-AR");
+
+      // Fecha
+      const tdFecha = document.createElement("td");
+      tdFecha.textContent = fecha;
+
+      // Archivo
+      const tdArchivo = document.createElement("td");
+      tdArchivo.textContent = backup.name;
+
+      // Modificación
+      const tdModificacion = document.createElement("td");
+      tdModificacion.textContent = backup.modificacion || "Sin información";
+      tdModificacion.classList.add("backup-modificacion");
+
+      // Restaurar
+      const tdAccion = document.createElement("td");
+
+      const button = document.createElement("button");
+      button.className = "backup-btn-restore";
+      button.textContent = "Restaurar";
+
+      button.addEventListener("click", () => {
+        restoreDriveBackup(backup.id, backup.name);
+      });
+
+      tdAccion.appendChild(button);
+
+      tr.append(tdFecha, tdModificacion, tdArchivo, tdAccion);
+
       tbody.appendChild(tr);
     });
   } catch (err) {
