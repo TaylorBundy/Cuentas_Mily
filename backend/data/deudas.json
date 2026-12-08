@@ -1,5 +1,39 @@
 {
-  "clientes": [],
+  "clientes": [
+    {
+      "cantidad": 0,
+      "created_at": "2026-12-08T00:36:52.987Z",
+      "detalle": "",
+      "deuda": 25400,
+      "fecha": "2026-12-07",
+      "id": "87418d61-4428-4af8-b002-6c2b9b3baf6a",
+      "nombre": "PAULI",
+      "pagos": [],
+      "updated_at": "2026-12-08T00:36:52.988Z"
+    },
+    {
+      "cantidad": 0,
+      "created_at": "2026-12-08T00:48:32.535Z",
+      "detalle": "",
+      "deuda": 5800,
+      "fecha": "2026-12-07",
+      "id": "88f85d58-3d3f-450c-a4a9-c3ff518c36d6",
+      "nombre": "MENDUCO JUAN",
+      "pagos": [],
+      "updated_at": "2026-12-08T00:48:32.535Z"
+    },
+    {
+      "id": "18a7a7c4-e1a6-4fb8-948f-e3a476960bd3",
+      "nombre": "ESTEBAN CORDO",
+      "deuda": 87600,
+      "fecha": "2026-12-07",
+      "cantidad": 0,
+      "detalle": "",
+      "pagos": [],
+      "created_at": "2026-12-08T00:58:30.530Z",
+      "updated_at": "2026-12-08T00:58:30.530Z"
+    }
+  ],
   "envases": [],
-  "updated_at": null
+  "updated_at": "2026-12-08T00:58:31.081920+00:00"
 }
