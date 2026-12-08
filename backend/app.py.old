@@ -1,0 +1,152 @@
+import os
+import json
+import base64
+import requests
+from datetime import datetime, timezone
+from functools import wraps
+from flask import Flask, request, jsonify, session
+from flask_cors import CORS
+
+app = Flask(__name__)
+app.secret_key = os.getenv("SECRET_KEY", "CAMBIAR-ESTA-CLAVE-EN-RENDER")
+app.config.update(
+    SESSION_COOKIE_SECURE=True,
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="None",
+    PERMANENT_SESSION_LIFETIME=60 * 60 * 12,
+)
+FRONTEND_ORIGIN = os.getenv("FRONTEND_ORIGIN", "*")
+CORS(app, supports_credentials=True, origins="*" if FRONTEND_ORIGIN == "*" else [FRONTEND_ORIGIN])
+
+GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
+GITHUB_OWNER = os.getenv("GITHUB_OWNER", "")
+GITHUB_REPO = os.getenv("GITHUB_REPO", "")
+GITHUB_BRANCH = os.getenv("GITHUB_BRANCH", "main")
+GITHUB_FILE = os.getenv("GITHUB_FILE", "backend/data/deudas.json")
+BACKUP_URL = os.getenv("BACKUP_URL", "")
+BACKUP_SECRET = os.getenv("BACKUP_SECRET", "")
+ADMIN_USER = os.getenv("ADMIN_USER", "")
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "")
+
+def now_iso():
+    return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+
+def github_headers():
+    return {
+        "Authorization": f"Bearer {GITHUB_TOKEN}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+
+def github_endpoint():
+    return f"https://api.github.com/repos/{GITHUB_OWNER}/{GITHUB_REPO}/contents/{GITHUB_FILE}"
+
+def read_data():
+    if not all([GITHUB_TOKEN, GITHUB_OWNER, GITHUB_REPO]):
+        raise RuntimeError("Faltan GITHUB_TOKEN, GITHUB_OWNER o GITHUB_REPO en Render.")
+    response = requests.get(
+        github_endpoint(),
+        headers=github_headers(),
+        params={"ref": GITHUB_BRANCH},
+        timeout=25,
+    )
+    if response.status_code == 404:
+        return {"clientes": [], "envases": [], "updated_at": None}, None
+    response.raise_for_status()
+    item = response.json()
+    raw = base64.b64decode(item["content"].replace("\\n", ""))
+    data = json.loads(raw.decode("utf-8"))
+    data.setdefault("clientes", [])
+    data.setdefault("envases", [])
+    return data, item.get("sha")
+
+def save_data(data):
+    # Se consulta el SHA inmediatamente antes de guardar para actualizar el archivo existente.
+    current, sha = read_data()
+    payload = json.dumps(data, ensure_ascii=False, indent=2).encode("utf-8")
+    body = {
+        "message": f"Actualizar cuentas deudoras ({now_iso()})",
+        "content": base64.b64encode(payload).decode("ascii"),
+        "branch": GITHUB_BRANCH,
+    }
+    if sha:
+        body["sha"] = sha
+    response = requests.put(github_endpoint(), headers=github_headers(), json=body, timeout=30)
+    if response.status_code == 409:
+        raise RuntimeError("El JSON cambió en GitHub al mismo tiempo. Recargá la página e intentá nuevamente.")
+    response.raise_for_status()
+    return backup_data(data)
+
+def backup_data(data):
+    if not BACKUP_URL:
+        return {"ok": False, "message": "BACKUP_URL no está configurada en Render."}
+    try:
+        response = requests.post(
+            BACKUP_URL,
+            json={"secret": BACKUP_SECRET, "data": data},
+            timeout=35,
+        )
+        response.raise_for_status()
+        result = response.json()
+        if not result.get("ok"):
+            return {"ok": False, "message": result.get("message", "Google Drive no confirmó el backup.")}
+        return {"ok": True, "message": "Backup guardado en Google Drive."}
+    except Exception as exc:
+        return {"ok": False, "message": f"No se pudo confirmar el backup: {exc}"}
+
+def login_required(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        if not session.get("logged_in"):
+            return jsonify({"ok": False, "error": "Sesión no iniciada."}), 401
+        return fn(*args, **kwargs)
+    return wrapper
+
+@app.get("/api/health")
+def health():
+    return jsonify({"ok": True, "service": "Cuentas Deudores Mily"})
+
+@app.post("/api/login")
+def login():
+    body = request.get_json(silent=True) or {}
+    if not ADMIN_USER or not ADMIN_PASSWORD:
+        return jsonify({"ok": False, "error": "Configurar ADMIN_USER y ADMIN_PASSWORD en Render."}), 503
+    if body.get("usuario") == ADMIN_USER and body.get("password") == ADMIN_PASSWORD:
+        session.permanent = True
+        session["logged_in"] = True
+        return jsonify({"ok": True})
+    return jsonify({"ok": False, "error": "Usuario o contraseña incorrectos."}), 401
+
+@app.post("/api/logout")
+def logout():
+    session.clear()
+    return jsonify({"ok": True})
+
+@app.get("/api/me")
+def me():
+    return jsonify({"ok": bool(session.get("logged_in"))})
+
+@app.get("/api/data")
+@login_required
+def get_data():
+    try:
+        data, _ = read_data()
+        return jsonify(data)
+    except Exception as exc:
+        return jsonify({"ok": False, "error": str(exc)}), 500
+
+@app.put("/api/data")
+@login_required
+def update_data():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not isinstance(data.get("clientes"), list) or not isinstance(data.get("envases"), list):
+        return jsonify({"ok": False, "error": "Formato de datos inválido."}), 400
+    data["updated_at"] = now_iso()
+    try:
+        backup = save_data(data)
+        return jsonify({"ok": True, "backup": backup, "updated_at": data["updated_at"]})
+    except Exception as exc:
+        return jsonify({"ok": False, "error": str(exc), "saved": False}), 500
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")))

@@ -1,0 +1,529 @@
+const API_URL = "PEGAR_URL_DE_RENDER";
+
+const $ = (id) => document.getElementById(id);
+
+const state = {
+  data: {
+    clientes: [],
+    envases: [],
+  },
+  section: "clientes",
+  busy: false,
+};
+
+const today = () => new Date().toLocaleDateString("en-CA");
+
+const money = (n) =>
+  new Intl.NumberFormat("es-AR", {
+    style: "currency",
+    currency: "ARS",
+    maximumFractionDigits: 2,
+  }).format(Number(n || 0));
+
+const list = () => state.data[state.section];
+
+const balance = (item) =>
+  Math.max(
+    0,
+    Number(item.deuda || 0) -
+      (item.pagos || []).reduce((s, p) => s + Number(p.importe || 0), 0),
+  );
+
+const showToast = (msg) => {
+  $("toast").textContent = msg;
+  $("toast").classList.add("show");
+
+  setTimeout(() => $("toast").classList.remove("show"), 3200);
+};
+
+const setStatus = (msg, warning = false) => {
+  $("saveStatus").textContent = msg;
+  $("saveStatus").classList.toggle("warning", warning);
+};
+
+// ==============================
+// CONEXIÓN CON RENDER
+// ==============================
+
+async function api(path, options = {}) {
+  const response = await fetch(`${API_URL}${path}`, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(options.headers || {}),
+    },
+  });
+
+  const result = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(result.error || "No se pudo completar la operación.");
+  }
+
+  return result;
+}
+
+// ==============================
+// CARGAR DATOS
+// ==============================
+
+async function loadData() {
+  setStatus("Cargando…");
+
+  state.data = await api("/api/data");
+
+  state.data.clientes ||= [];
+  state.data.envases ||= [];
+
+  render();
+
+  setStatus("Datos actualizados");
+}
+
+// ==============================
+// GUARDAR DATOS
+// ==============================
+
+async function saveData() {
+  if (state.busy) return false;
+
+  state.busy = true;
+
+  setStatus("Guardando…");
+
+  try {
+    const result = await api("/api/data", {
+      method: "PUT",
+      body: JSON.stringify(state.data),
+    });
+
+    if (result.backup?.ok) {
+      setStatus("Guardado y respaldado");
+
+      showToast("Cambios guardados y backup realizado.");
+    } else {
+      setStatus("Guardado; backup pendiente", true);
+
+      showToast(
+        "Los datos se guardaron en GitHub, pero falló el backup: " +
+          (result.backup?.message || "sin confirmación"),
+      );
+    }
+
+    return true;
+  } catch (err) {
+    setStatus("Error al guardar", true);
+
+    showToast(err.message);
+
+    return false;
+  } finally {
+    state.busy = false;
+  }
+}
+
+// ==============================
+// MOSTRAR REGISTROS
+// ==============================
+
+function render() {
+  const isClients = state.section === "clientes";
+
+  $("sectionTitle").textContent = isClients
+    ? "Deudas de clientes"
+    : "Deudas de envases";
+
+  $("sectionDescription").textContent = isClients
+    ? "Personas que tienen una cuenta pendiente."
+    : "Cuentas pendientes por envases.";
+
+  $("envaseFields").classList.toggle("hidden", isClients);
+
+  document.querySelectorAll(".tab").forEach((b) => {
+    b.classList.toggle("active", b.dataset.section === state.section);
+  });
+
+  const q = $("searchInput").value.trim().toLowerCase();
+
+  const rows = list()
+    .filter((x) => x.nombre.toLowerCase().includes(q))
+    .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+
+  const total = rows.reduce((s, x) => s + balance(x), 0);
+
+  $("summary").innerHTML = `
+    <span>
+      ${rows.length} ${isClients ? "clientes" : "registros"}
+    </span>
+
+    <strong>
+      Total pendiente: ${money(total)}
+    </strong>
+  `;
+
+  $("records").innerHTML = rows
+    .map((x) => {
+      const bal = balance(x);
+
+      const paid = (x.pagos || []).reduce(
+        (s, p) => s + Number(p.importe || 0),
+        0,
+      );
+
+      const meta = [
+        x.detalle,
+        x.fecha ? `Fecha: ${formatDate(x.fecha)}` : "",
+        !isClients && x.cantidad ? `Cantidad: ${x.cantidad}` : "",
+        paid ? `Pagado: ${money(paid)}` : "",
+      ]
+        .filter(Boolean)
+        .join(" · ");
+
+      return `
+      <article class="record">
+
+        <div>
+          <div class="record-name">
+            ${escapeHtml(x.nombre)}
+          </div>
+
+          <div class="record-meta">
+            ${escapeHtml(meta || "Sin detalles adicionales")}
+          </div>
+        </div>
+
+        <div class="record-balance ${bal === 0 ? "zero" : ""}">
+          ${money(bal)}
+        </div>
+
+        <div class="record-actions">
+
+          <button class="small-button pay"
+            data-action="pay"
+            data-id="${x.id}">
+            ＋ Registrar pago
+          </button>
+
+          <button class="small-button"
+            data-action="history"
+            data-id="${x.id}">
+            Pagos
+          </button>
+
+          <button class="small-button"
+            data-action="edit"
+            data-id="${x.id}">
+            Editar
+          </button>
+
+          <button class="small-button"
+            data-action="delete"
+            data-id="${x.id}">
+            Eliminar
+          </button>
+
+        </div>
+
+      </article>
+    `;
+    })
+    .join("");
+
+  $("emptyMessage").classList.toggle("hidden", rows.length !== 0);
+}
+
+// ==============================
+// FUNCIONES AUXILIARES
+// ==============================
+
+function escapeHtml(s) {
+  return String(s ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[c],
+  );
+}
+
+function formatDate(s) {
+  if (!s) return "";
+
+  const [y, m, d] = s.split("-");
+
+  return `${d}/${m}/${y}`;
+}
+
+// ==============================
+// AGREGAR / EDITAR CUENTA
+// ==============================
+
+function openRecord(item = null) {
+  $("recordForm").reset();
+
+  $("recordError").textContent = "";
+
+  $("recordDialogTitle").textContent = item
+    ? "Editar cuenta"
+    : "Agregar cuenta";
+
+  $("recordId").value = item?.id || "";
+
+  $("recordName").value = item?.nombre || "";
+
+  $("recordAmount").value = item ? item.deuda : "";
+
+  $("recordDate").value = item?.fecha || today();
+
+  $("recordQuantity").value = item?.cantidad || "";
+
+  $("recordDetail").value = item?.detalle || "";
+
+  $("recordDialog").showModal();
+}
+
+async function submitRecord(e) {
+  e.preventDefault();
+
+  const id = $("recordId").value;
+
+  const old = id ? list().find((x) => x.id === id) : null;
+
+  const amount = Number($("recordAmount").value);
+
+  const item = {
+    ...(old || {}),
+
+    id: id || crypto.randomUUID(),
+
+    nombre: $("recordName").value.trim(),
+
+    deuda: amount,
+
+    fecha: $("recordDate").value || null,
+
+    cantidad: Number($("recordQuantity").value || 0),
+
+    detalle: $("recordDetail").value.trim(),
+
+    pagos: old?.pagos || [],
+
+    created_at: old?.created_at || new Date().toISOString(),
+
+    updated_at: new Date().toISOString(),
+  };
+
+  if (!item.nombre || !Number.isFinite(amount) || amount < 0) {
+    $("recordError").textContent = "Revisá el nombre y el importe.";
+
+    return;
+  }
+
+  const idx = list().findIndex((x) => x.id === id);
+
+  if (idx >= 0) {
+    list()[idx] = item;
+  } else {
+    list().push(item);
+  }
+
+  if (await saveData()) {
+    $("recordDialog").close();
+
+    render();
+  }
+}
+
+// ==============================
+// REGISTRAR PAGO
+// ==============================
+
+function openPayment(item) {
+  $("paymentForm").reset();
+
+  $("paymentError").textContent = "";
+
+  $("paymentCustomer").textContent =
+    `${item.nombre} · Saldo actual: ${money(balance(item))}`;
+
+  $("paymentDate").value = today();
+
+  $("paymentAmount").max = balance(item);
+
+  $("paymentDialog").dataset.id = item.id;
+
+  $("paymentDialog").showModal();
+}
+
+async function submitPayment(e) {
+  e.preventDefault();
+
+  const item = list().find((x) => x.id === $("paymentDialog").dataset.id);
+
+  const amount = Number($("paymentAmount").value);
+
+  if (!item || amount <= 0 || amount > balance(item) + 0.00001) {
+    $("paymentError").textContent =
+      "El importe debe ser mayor a cero y no superar el saldo pendiente.";
+
+    return;
+  }
+
+  item.pagos ||= [];
+
+  item.pagos.push({
+    id: crypto.randomUUID(),
+
+    importe: amount,
+
+    fecha: $("paymentDate").value,
+
+    observacion: $("paymentNote").value.trim(),
+
+    created_at: new Date().toISOString(),
+  });
+
+  item.updated_at = new Date().toISOString();
+
+  if (await saveData()) {
+    $("paymentDialog").close();
+
+    render();
+  }
+}
+
+// ==============================
+// HISTORIAL DE PAGOS
+// ==============================
+
+function showHistory(item) {
+  $("historyCustomer").textContent =
+    `${item.nombre} · Deuda: ${money(item.deuda)} · Saldo: ${money(balance(item))}`;
+
+  const payments = [...(item.pagos || [])].sort((a, b) =>
+    (b.fecha || "").localeCompare(a.fecha || ""),
+  );
+
+  $("paymentHistory").innerHTML = payments.length
+    ? payments
+        .map(
+          (p) => `
+
+        <div class="history-item">
+
+          <div>
+            <b>${formatDate(p.fecha)}</b>
+
+            <div class="record-meta">
+              ${escapeHtml(p.observacion || "Pago registrado")}
+            </div>
+          </div>
+
+          <strong>
+            ${money(p.importe)}
+          </strong>
+
+        </div>
+
+      `,
+        )
+        .join("")
+    : "<p class='empty'>Todavía no hay pagos registrados.</p>";
+
+  $("historyDialog").showModal();
+}
+
+// ==============================
+// ACCIONES DE LOS REGISTROS
+// ==============================
+
+async function handleRecordAction(e) {
+  const btn = e.target.closest("button[data-action]");
+
+  if (!btn) return;
+
+  const item = list().find((x) => x.id === btn.dataset.id);
+
+  if (!item) return;
+
+  if (btn.dataset.action === "pay") {
+    openPayment(item);
+  }
+
+  if (btn.dataset.action === "history") {
+    showHistory(item);
+  }
+
+  if (btn.dataset.action === "edit") {
+    openRecord(item);
+  }
+
+  if (btn.dataset.action === "delete") {
+    if (
+      !confirm(
+        `¿Eliminar la cuenta de ${item.nombre}? Esta acción también eliminará su historial de pagos.`,
+      )
+    )
+      return;
+
+    const index = list().findIndex((x) => x.id === item.id);
+
+    list().splice(index, 1);
+
+    if (await saveData()) {
+      render();
+    }
+  }
+}
+
+// ==============================
+// EVENTOS
+// ==============================
+
+$("addBtn").addEventListener("click", () => openRecord());
+
+$("recordForm").addEventListener("submit", submitRecord);
+
+$("paymentForm").addEventListener("submit", submitPayment);
+
+$("records").addEventListener("click", handleRecordAction);
+
+$("searchInput").addEventListener("input", render);
+
+document.querySelectorAll(".tab").forEach((b) => {
+  b.addEventListener("click", () => {
+    state.section = b.dataset.section;
+
+    $("searchInput").value = "";
+
+    render();
+  });
+});
+
+[
+  ["closeRecord", "recordDialog"],
+  ["cancelRecord", "recordDialog"],
+  ["closePayment", "paymentDialog"],
+  ["cancelPayment", "paymentDialog"],
+  ["closeHistory", "historyDialog"],
+].forEach(([btn, dlg]) => {
+  $(btn).addEventListener("click", () => $(dlg).close());
+});
+
+// ==============================
+// INICIO AUTOMÁTICO
+// ==============================
+
+(async () => {
+  try {
+    await loadData();
+  } catch (e) {
+    setStatus("Error de conexión", true);
+
+    showToast(e.message);
+  }
+})();

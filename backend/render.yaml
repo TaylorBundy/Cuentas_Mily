@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: cuentas-deudores-mily-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /api/health

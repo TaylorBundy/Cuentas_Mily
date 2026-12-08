@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173f35" />
+    <title>Cuentas deudoras</title>
+    <link rel="shortcut icon" href="imagenes/favicon.ico" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>Cuentas deudoras</h1>
+          <p>Administración del comercio</p>
+        </div>
+      </header>
+
+      <section id="mainView">
+        <div class="welcome-row">
+          <div>
+            <h2>Resumen de cuentas</h2>
+            <p>Elegí una sección para administrar.</p>
+          </div>
+          <span id="saveStatus" class="status"> Conectando… </span>
+        </div>
+
+        <nav class="tabs" aria-label="Secciones">
+          <button class="tab active" data-section="clientes">
+            Deudas de clientes
+          </button>
+
+          <button class="tab" data-section="envases">Deudas de envases</button>
+        </nav>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <h2 id="sectionTitle">Deudas de clientes</h2>
+              <p id="sectionDescription">
+                Personas que tienen una cuenta pendiente.
+              </p>
+            </div>
+
+            <button id="addBtn" class="button button-primary">
+              ＋ Agregar
+            </button>
+          </div>
+
+          <input
+            id="searchInput"
+            class="search"
+            placeholder="Buscar por nombre…"
+            aria-label="Buscar por nombre"
+          />
+
+          <div id="summary" class="summary"></div>
+
+          <div id="records" class="records"></div>
+
+          <p id="emptyMessage" class="empty hidden">
+            Todavía no hay registros.
+          </p>
+        </section>
+
+        <p class="footnote">
+          Los cambios se guardan en GitHub y se respaldan en Google Drive.
+        </p>
+      </section>
+    </main>
+
+    <!-- MODAL AGREGAR / EDITAR -->
+
+    <dialog id="recordDialog" class="dialog">
+      <form id="recordForm" method="dialog">
+        <div class="dialog-heading">
+          <h2 id="recordDialogTitle">Agregar cuenta</h2>
+          <button type="button" class="icon-button" id="closeRecord">✕</button>
+        </div>
+
+        <input id="recordId" type="hidden" />
+
+        <label>
+          Nombre y apellido
+          <input
+            id="recordName"
+            maxlength="100"
+            required
+            placeholder="Nombre del cliente"
+          />
+        </label>
+
+        <label>
+          Importe de la deuda ($)
+          <input
+            id="recordAmount"
+            type="number"
+            min="0"
+            step="0.01"
+            required
+            placeholder="0"
+          />
+        </label>
+
+        <div id="envaseFields" class="hidden">
+          <label>
+            Fecha
+            <input id="recordDate" type="date" />
+          </label>
+
+          <label>
+            Cantidad de envases
+            <input
+              id="recordQuantity"
+              type="number"
+              min="0"
+              step="1"
+              placeholder="0"
+            />
+          </label>
+        </div>
+
+        <label>
+          Detalle / productos (opcional)
+          <input
+            id="recordDetail"
+            maxlength="180"
+            placeholder="Ej.: bebidas, mercadería…"
+          />
+        </label>
+
+        <div class="dialog-actions">
+          <button type="button" class="button button-light" id="cancelRecord">
+            Cancelar
+          </button>
+
+          <button class="button button-primary" type="submit">Guardar</button>
+        </div>
+
+        <p id="recordError" class="message error"></p>
+      </form>
+    </dialog>
+
+    <!-- MODAL REGISTRAR PAGO -->
+
+    <dialog id="paymentDialog" class="dialog">
+      <form id="paymentForm" method="dialog">
+        <div class="dialog-heading">
+          <h2>Registrar pago</h2>
+
+          <button type="button" class="icon-button" id="closePayment">✕</button>
+        </div>
+
+        <p id="paymentCustomer" class="payment-customer"></p>
+
+        <label>
+          Importe del pago ($)
+          <input
+            id="paymentAmount"
+            type="number"
+            min="0.01"
+            step="0.01"
+            required
+            placeholder="0"
+          />
+        </label>
+
+        <label>
+          Fecha del pago
+          <input id="paymentDate" type="date" required />
+        </label>
+
+        <label>
+          Observación (opcional)
+          <input
+            id="paymentNote"
+            maxlength="150"
+            placeholder="Ej.: pago en efectivo"
+          />
+        </label>
+
+        <div class="dialog-actions">
+          <button type="button" class="button button-light" id="cancelPayment">
+            Cancelar
+          </button>
+
+          <button class="button button-primary" type="submit">
+            Guardar pago
+          </button>
+        </div>
+
+        <p id="paymentError" class="message error"></p>
+      </form>
+    </dialog>
+
+    <!-- MODAL HISTORIAL DE PAGOS -->
+
+    <dialog id="historyDialog" class="dialog">
+      <div class="dialog-heading">
+        <h2>Historial de pagos</h2>
+
+        <button type="button" class="icon-button" id="closeHistory">✕</button>
+      </div>
+
+      <p id="historyCustomer" class="payment-customer"></p>
+
+      <div id="paymentHistory" class="history-list"></div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
