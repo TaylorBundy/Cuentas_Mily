@@ -21,8 +21,19 @@
       "nombre": "MENDUCO JUAN",
       "pagos": [],
       "updated_at": "2026-12-08T00:48:32.535Z"
+    },
+    {
+      "id": "18a7a7c4-e1a6-4fb8-948f-e3a476960bd3",
+      "nombre": "ESTEBAN CORDO",
+      "deuda": 87600,
+      "fecha": "2026-12-07",
+      "cantidad": 0,
+      "detalle": "",
+      "pagos": [],
+      "created_at": "2026-12-08T00:58:30.530Z",
+      "updated_at": "2026-12-08T00:58:30.530Z"
     }
   ],
   "envases": [],
-  "updated_at": "2026-12-08T00:49:57.158655+00:00"
+  "updated_at": "2026-12-08T00:58:31.081920+00:00"
 }
