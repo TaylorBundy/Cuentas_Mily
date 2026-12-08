@@ -13,27 +13,16 @@
     },
     {
       "cantidad": 0,
-      "created_at": "2026-12-08T00:43:37.789Z",
+      "created_at": "2026-12-08T00:48:32.535Z",
       "detalle": "",
-      "deuda": 25400,
-      "fecha": "2026-12-07",
-      "id": "0f23304b-60d0-44ac-b592-5dce0956eb45",
-      "nombre": "PAULI",
-      "pagos": [],
-      "updated_at": "2026-12-08T00:43:37.790Z"
-    },
-    {
-      "id": "88f85d58-3d3f-450c-a4a9-c3ff518c36d6",
-      "nombre": "MENDUCO JUAN",
       "deuda": 5800,
       "fecha": "2026-12-07",
-      "cantidad": 0,
-      "detalle": "",
+      "id": "88f85d58-3d3f-450c-a4a9-c3ff518c36d6",
+      "nombre": "MENDUCO JUAN",
       "pagos": [],
-      "created_at": "2026-12-08T00:48:32.535Z",
       "updated_at": "2026-12-08T00:48:32.535Z"
     }
   ],
   "envases": [],
-  "updated_at": "2026-12-08T00:48:32.992501+00:00"
+  "updated_at": "2026-12-08T00:49:57.158655+00:00"
 }
