@@ -229,17 +229,25 @@
       "updated_at": "2026-12-08T02:38:10.626Z"
     },
     {
-      "id": "61f563a9-f6dd-42ee-adce-4010ff12fa04",
-      "nombre": "MARTIN BARBOSA",
+      "cantidad": 0,
+      "created_at": "2026-12-09T13:46:45.240Z",
+      "detalle": "",
       "deuda": 1000,
       "fecha": "2026-12-09",
-      "cantidad": 0,
-      "detalle": "",
-      "pagos": [],
-      "created_at": "2026-12-09T13:46:45.240Z",
-      "updated_at": "2026-12-09T13:46:45.244Z"
+      "id": "61f563a9-f6dd-42ee-adce-4010ff12fa04",
+      "nombre": "MARTIN BARBOSA",
+      "pagos": [
+        {
+          "id": "40d0fbce-ee92-4905-847a-2ae204c0a1f1",
+          "importe": 1000,
+          "fecha": "2026-12-09",
+          "observacion": "",
+          "created_at": "2026-12-09T13:47:46.961Z"
+        }
+      ],
+      "updated_at": "2026-12-09T13:47:46.961Z"
     }
   ],
   "envases": [],
-  "updated_at": "2026-12-09T13:46:45.798278+00:00"
+  "updated_at": "2026-12-09T13:47:47.424838+00:00"
 }
