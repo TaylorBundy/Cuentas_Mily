@@ -227,19 +227,8 @@
       "nombre": "WILMER",
       "pagos": [],
       "updated_at": "2026-12-08T02:38:10.626Z"
-    },
-    {
-      "id": "25cfe066-2fb1-44d9-91ed-f4c1135a18e3",
-      "nombre": "PRUEBA",
-      "deuda": 5000,
-      "fecha": "2026-12-09",
-      "cantidad": 0,
-      "detalle": "",
-      "pagos": [],
-      "created_at": "2026-12-09T13:31:46.961Z",
-      "updated_at": "2026-12-09T13:31:46.966Z"
     }
   ],
   "envases": [],
-  "updated_at": "2026-12-09T13:31:47.526643+00:00"
+  "updated_at": "2026-12-09T13:32:14.828649+00:00"
 }
