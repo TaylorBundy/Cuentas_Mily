@@ -227,8 +227,19 @@
       "nombre": "WILMER",
       "pagos": [],
       "updated_at": "2026-12-08T02:38:10.626Z"
+    },
+    {
+      "id": "381ab6f9-16e7-4c67-ba83-921ee307618b",
+      "nombre": "OSVALDO",
+      "deuda": 10,
+      "fecha": "2026-12-10",
+      "cantidad": 0,
+      "detalle": "A confirmar saldo",
+      "pagos": [],
+      "created_at": "2026-12-10T05:13:39.722Z",
+      "updated_at": "2026-12-10T05:13:39.727Z"
     }
   ],
   "envases": [],
-  "updated_at": "2026-12-10T05:12:48.927106+00:00"
+  "updated_at": "2026-12-10T05:13:41.755576+00:00"
 }
